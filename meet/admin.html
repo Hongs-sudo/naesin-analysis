@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>면담 시간표 · 원장님 확인용</title>
+<meta name="description" content="홍재화원장 1:1 개별면담 신청 현황">
+<meta property="og:type" content="website"><meta property="og:site_name" content="수학도서관">
+<meta property="og:title" content="면담 시간표 · 원장님 확인용"><meta property="og:description" content="홍재화원장 1:1 개별면담 신청 현황">
+<meta property="og:image" content="https://hongs-sudo.github.io/naesin-analysis/meet/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hongs-sudo.github.io/naesin-analysis/meet/admin.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex"><link rel="icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700&display=swap">
+<style>:root{color-scheme:light}:root{color-scheme:light}
+:root{--g:#0A4844;--gold:#DEBC62;--ink:#7A5C14;--iv:#F7F4EC;--tx:#1B2422;--mu:#5B6B68;--ln:#E4DCC9;--bg:#FBFAF6;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 'Noto Sans KR',sans-serif}
+.hero{background:var(--g);color:#fff;padding:24px 18px 20px}.hero img{height:28px;display:block;margin-bottom:18px}.hero small{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.06em}
+.hero h1{font-family:'Noto Serif KR',serif;font-size:25px;margin:6px 0 8px;line-height:1.35}.hero p{margin:0;color:#D4E2DF;font-size:14px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.info div{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;font-size:13px}.info b{display:block;color:var(--gold);font-size:12px}
+main{padding:14px 18px 30px;max-width:640px;margin:0 auto}
+.steps{display:flex;gap:6px;margin:4px 0 16px}.steps span{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--mu);border-bottom:3px solid var(--ln);padding:6px 0}.steps span.on{color:var(--g);border-color:var(--g)}.steps span.done{color:var(--ink);border-color:var(--gold)}
+h2{font-family:'Noto Serif KR',serif;font-size:19px;margin:0 0 4px;color:var(--g)}.sub{font-size:13px;color:var(--mu);margin:0 0 12px}
+.search{width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:11px 14px;font:15px 'Noto Sans KR';margin-bottom:10px;background:#fff}
+.grp{font-size:12px;font-weight:700;color:var(--ink);margin:12px 2px 6px}
+.stu{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stu button{border:1.5px solid var(--ln);background:#fff;border-radius:10px;padding:10px 4px;font:500 15px 'Noto Sans KR';color:var(--tx)}
+.stu button.sel{background:var(--g);color:#fff;border-color:var(--g)}
+.day{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px}
+.day h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between}.day h3 small{font-weight:500;color:var(--mu);font-size:12px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.slots button{border:1.5px solid #CFE0DC;background:#F2F8F6;color:var(--g);border-radius:10px;padding:8px 2px;font:700 13.5px 'Noto Sans KR';line-height:1.25}
+.slots button small{display:block;font-weight:500;font-size:11px;color:var(--mu)}
+.slots button.full{background:#EEEDEA;border-color:#E2E0DA;color:#A6ABA9;text-decoration:line-through}.slots button.full small{text-decoration:none}
+.slots button.sel{background:var(--g);border-color:var(--g);color:#fff}.slots button.sel small{color:var(--gold)}
+.lg{display:flex;gap:12px;font-size:12px;color:var(--mu);margin:0 0 10px}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+textarea{width:100%;min-height:130px;border:1.5px solid var(--ln);border-radius:12px;padding:12px 14px;font:15px/1.6 'Noto Sans KR';resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.chips span{font-size:12.5px;border:1px solid var(--ln);background:#fff;border-radius:999px;padding:4px 10px;color:var(--mu)}
+.sum{background:var(--iv);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px}.sum b{color:var(--g)}
+.btn{display:block;width:100%;border:0;background:var(--g);color:#fff;font:700 16px 'Noto Sans KR';border-radius:12px;padding:14px;margin-top:14px}.btn.gh{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.ok{text-align:center;padding:30px 10px}.ok .c{width:64px;height:64px;border-radius:50%;background:var(--g);color:var(--gold);display:grid;place-items:center;font-size:30px;margin:0 auto 14px}
+.pn{display:none}.pn.show{display:block}
+footer{background:var(--g);color:#D4E2DF;padding:18px;font-size:13px}footer b{color:var(--gold);font-size:17px;display:block}
+.adm table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}.adm th{background:var(--g);color:#fff;padding:6px 4px;font-weight:700}.adm td{border:1px solid var(--ln);padding:6px 5px;vertical-align:top;height:44px}.adm td.k{background:var(--iv);font-weight:700;color:var(--g);white-space:nowrap}.adm td.b{background:#E9F3F0}.adm td.b b{display:block;color:var(--g)}.adm td.b span{color:var(--mu);font-size:11.5px}.adm td.x{background:#F4F3F0}
+.note0{font-size:13px;color:var(--mu);margin:2px 0 6px}
+.blk{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px 14px;margin-top:12px}.bh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.bh i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--g);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:14px}.bh h2{margin:0}.bh small{font:500 14px 'Noto Sans KR';color:var(--ink);margin-left:6px}
+.blk .search{margin:6px 0 8px}.gr{display:flex;gap:6px}.gr button{flex:1;border:1.5px solid var(--ln);background:#fff;border-radius:10px;padding:9px 0;font:500 15px 'Noto Sans KR'}.gr button.sel{background:var(--g);border-color:var(--g);color:#fff}
+.dates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dates button{border:1.5px solid #CFE0DC;background:#F2F8F6;border-radius:12px;padding:9px 2px;font:700 16px 'Noto Sans KR';color:var(--g);line-height:1.3}.dates button small{display:block;font:500 11.5px 'Noto Sans KR';color:var(--mu)}
+.dates button.sel{background:var(--g);border-color:var(--g);color:#fff}.dates button.sel small{color:var(--gold)}.dates button.off{background:#EEEDEA;border-color:#E2E0DA;color:#A6ABA9}
+.sum{margin-top:14px}
+
+.test{background:#FFF4D6;border:1px solid #E8D193;color:#6B5212;border-radius:10px;padding:9px 12px;font-size:13px;margin:4px 0 8px}
+.err{background:#FDECEA;color:#A2331F;border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0 0}
+.btn:disabled{opacity:.45}
+.ok{text-align:center}.ok .c{width:60px;height:60px;border-radius:50%;background:var(--g);color:var(--gold);display:grid;place-items:center;font-size:28px;margin:4px auto 12px}
+.adm td.b{cursor:pointer}.adm table{min-width:760px}.chips span{cursor:pointer}
+
+.hero,main,footer{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}.adm table{border-collapse:collapse;width:100%;min-width:760px;font-size:12.5px;background:#fff}.adm th{background:var(--g);color:#fff;padding:6px 4px}.adm td{border:1px solid var(--ln);padding:6px 5px;vertical-align:top;height:44px}.adm td.k{background:var(--iv);font-weight:700;color:var(--g);white-space:nowrap}.adm td.b{background:#E9F3F0;cursor:pointer}.adm td.b b{display:block;color:var(--g)}.adm td.b span{color:var(--mu);font-size:11.5px}.adm td.x{background:#F4F3F0}
+.list{display:grid;gap:8px;margin-top:14px}.list div{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}.list b{color:var(--g)}.list p{white-space:pre-wrap;margin:4px 0 0;color:var(--tx)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 12px;font-size:13px;color:var(--mu)}.sbtn{border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:10px;padding:7px 12px;font:700 13px 'Noto Sans KR';cursor:pointer}</style></head><body><header class="hero"><img src="../assets/logo-white.svg" alt="수학도서관"><small>2026학년도 2학기 · 중등부</small><h1>면담 신청 현황</h1><p>2학기 기말 결과분석 및 겨울방학 준비</p>
+<div class="info"><div><b>기간</b>12월 14일 (월) ~ 22일 (화)</div><div><b>장소</b>수학도서관 상담실 · 대면 1시간</div></div></header>
+<main class="adm"><div id="login" class="blk" style="text-align:center"><h2>원장님 계정으로 로그인해 주세요</h2><p class="sub">신청한 학생 이름과 궁금한 점은 원장님 계정에서만 보입니다</p><button class="btn" id="li">구글 계정으로 로그인</button><p class="err" id="lerr" hidden></p></div>
+<div id="view" hidden><div class="top"><span id="who"></span><span><button class="sbtn" id="csv">엑셀(CSV) 내려받기</button> <button class="sbtn" id="lo">로그아웃</button></span></div>
+<p class="sub" id="cnt"></p><div style="overflow-x:auto"><table id="tt"></table></div><div id="det" class="blk" hidden></div>
+<h2 style="margin-top:22px">신청 목록 (날짜순)</h2><div class="list" id="lst"></div></div></main>
+<footer>상담 및 등록문의<b>010.3358.9007 <span style="font-size:13px;color:#D4E2DF;font-weight:400">(02.2651.7750)</span></b>서울 양천구 목동동로 391 현대파크빌(상가) 2층</footer><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script>firebase.initializeApp({apiKey:"AIzaSyCfUMZR8vJaOZVJcwjQGez8oqm2VIiiZio",authDomain:"daily-report-f269b.firebaseapp.com",projectId:"daily-report-f269b",appId:"1:897631925166:web:243cc4b59df9afd6bf4e3f"});
+const W=['12:00','13:00','14:00','22:00','23:00'];
+const D=[['12/14','월',W],['12/15','화',W],['12/16','수',['12:00','13:00','22:00','23:00']],['12/17','목',W],['12/18','금',W],['12/19','토',['10:00','11:00','12:00','14:00','15:00','16:00']],['12/21','월',W],['12/22','화',W]];
+const $=id=>document.getElementById(id);
+const nx=t=>{const h=+t.slice(0,2)+1;return (h===24?'24':String(h).padStart(2,'0'))+':00'};
+const key=(d,t)=>d.replace('/','')+'-'+t.replace(':','');
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+const SLOTS='meet2612_slots',REQ='meet2612_req',STU='meet2612_stu';
+
+const OWNER='ilmvm66@gmail.com';const db=firebase.firestore();let rows={},showKey=null,unsub=null;
+$('li').onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});firebase.auth().signInWithPopup(p).catch(e=>{$('lerr').hidden=false;$('lerr').textContent='로그인하지 못했습니다 ('+(e.code||e.message)+')'})};
+$('lo').onclick=()=>firebase.auth().signOut();
+firebase.auth().onAuthStateChanged(u=>{const me=String(u&&u.email||'').toLowerCase();
+ if(unsub){unsub();unsub=null}
+ if(me!==OWNER){$('login').hidden=false;$('view').hidden=true;if(u){$('lerr').hidden=false;$('lerr').textContent=me+' 계정은 볼 수 없습니다. 원장님 계정으로 로그인해 주세요.'}return}
+ $('login').hidden=true;$('view').hidden=false;$('who').textContent=me;
+ unsub=db.collection(REQ).onSnapshot(s=>{const m={};s.forEach(x=>m[x.id]=x.data());rows=m;draw()},e=>{$('cnt').textContent='불러오지 못했습니다 ('+e.code+') — Firebase 보안 규칙을 확인해 주세요.'})});
+function draw(){const AT=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','22:00','23:00'];
+ let h='<tr><th>시간</th>'+D.map(([d,w])=>`<th>${d}<br>${w}</th>`).join('')+'</tr>';
+ for(const t of AT){h+=`<tr><td class="k">${t}</td>`+D.map(([d,w,ts])=>{if(!ts.includes(t))return '<td class="x"></td>';const v=rows[key(d,t)];return v?`<td class="b" data-k="${key(d,t)}"><b>${esc(v.name)} ${esc(v.grade)}</b><span>${esc((v.note||'').slice(0,18))}</span></td>`:'<td></td>'}).join('')+'</tr>'}
+ $('tt').innerHTML=h;const ks=Object.keys(rows).sort();$('cnt').textContent='신청 '+ks.length+'건 / 전체 40칸';
+ document.querySelectorAll('#tt td.b').forEach(td=>td.onclick=()=>{showKey=td.dataset.k;det()});det();
+ $('lst').innerHTML=ks.map(k=>{const v=rows[k];return `<div><b>${esc(v.date)} (${esc(v.day)}) ${esc(v.time)}</b> · ${esc(v.name)} (${esc(v.grade)})<p>${esc(v.note||'(적은 내용 없음)')}</p></div>`}).join('')||'<div>아직 신청이 없습니다.</div>'}
+function det(){const v=showKey&&rows[showKey];if(!v){$('det').hidden=true;return}$('det').hidden=false;
+ $('det').innerHTML=`<b>${esc(v.name)} (${esc(v.grade)})</b> · ${esc(v.date)} (${esc(v.day)}) ${esc(v.time)} ~ ${esc(nx(v.time))}<p style="white-space:pre-wrap;margin:8px 0">${esc(v.note||'(적은 내용 없음)')}</p><button class="btn gh" id="del">이 신청 지우기 (시간이 다시 열립니다)</button><p class="sub" id="dmsg"></p>`;
+ $('del').onclick=async()=>{if($('del').dataset.c!=='1'){$('del').dataset.c='1';$('del').textContent='한 번 더 누르면 지웁니다';return}
+  const k=showKey,b=db.batch();b.delete(db.collection(REQ).doc(k));b.delete(db.collection(SLOTS).doc(k));if(v.sid)b.delete(db.collection(STU).doc(v.sid));
+  try{await b.commit();showKey=null}catch(e){$('dmsg').textContent='지우지 못했습니다 ('+e.code+')'}}}
+$('csv').onclick=()=>{const ks=Object.keys(rows).sort();const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
+ const csv='﻿'+['날짜,요일,시간,학생,학년,궁금한 점'].concat(ks.map(k=>{const v=rows[k];return [v.date,v.day,v.time+'~'+nx(v.time),v.name,v.grade,v.note].map(q).join(',')})).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='개별면담_신청현황.csv';a.click()};
+</script></body></html>
