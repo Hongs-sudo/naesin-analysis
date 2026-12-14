@@ -53,10 +53,30 @@ footer{background:var(--g);color:#D4E2DF;padding:18px;font-size:13px}footer b{co
 
 .hero,main,footer{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}.adm table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12.5px;background:#fff}.adm th:first-child,.adm td.k{width:58px}.adm td{overflow:hidden;word-break:keep-all}main.adm{max-width:none}.adm td.b b{font-size:12px}.adm td.b span{font-size:11px}.adm th{font-size:12px}.adm th{background:var(--g);color:#fff;padding:6px 4px}.adm td{border:1px solid var(--ln);padding:6px 5px;vertical-align:top;height:44px}.adm td.k{background:var(--iv);font-weight:700;color:var(--g);white-space:nowrap}.adm td.b{background:#E9F3F0;cursor:pointer}.adm td.b b{display:block;color:var(--g)}.adm td.b span{color:var(--mu);font-size:11.5px}.adm td.x{background:#F4F3F0}
 .list{display:grid;gap:8px;margin-top:14px}.list div{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}.list b{color:var(--g)}.list p{white-space:pre-wrap;margin:4px 0 0;color:var(--tx)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 12px;font-size:13px;color:var(--mu)}.sbtn{border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:10px;padding:7px 12px;font:700 13px 'Noto Sans KR';cursor:pointer}</style></head><body><header class="hero"><img src="../assets/logo-white.svg" alt="수학도서관"><small>2026학년도 2학기 · 중등부</small><h1>면담 신청 현황</h1><p>2학기 기말 결과분석 및 겨울방학 준비</p>
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 12px;font-size:13px;color:var(--mu)}.sbtn{border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:10px;padding:7px 12px;font:700 13px 'Noto Sans KR';cursor:pointer}
+#ps{display:none}
+@media print{@page{size:A4 portrait;margin:9mm}
+ html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body>*:not(#ps){display:none!important}
+ #ps{display:block;width:192mm;transform-origin:top left;font:10pt/1.45 'Noto Sans KR',sans-serif;color:#1B2422}
+}
+#ps .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.6mm solid #0A4844;padding-bottom:2.5mm;margin-bottom:3mm}
+#ps .ph img{height:7mm;display:block;margin-bottom:2mm}#ps .ph h1{font:900 15pt 'Noto Serif KR',serif;color:#0A4844;margin:0}
+#ps .ph p{margin:.6mm 0 0;font-size:8.5pt;color:#5B6B68}#ps .ph .r{text-align:right;font-size:8.5pt;color:#5B6B68}#ps .ph .r b{display:block;font-size:13pt;color:#0A4844}
+#ps table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.3pt}
+#ps th{background:#0A4844;color:#fff;padding:1.2mm .5mm;font-weight:700;line-height:1.25}#ps th:first-child{width:13mm}
+#ps td{border:.25mm solid #CFC7B2;padding:1mm 1.1mm;height:11mm;vertical-align:top;overflow:hidden;word-break:keep-all;line-height:1.3}
+#ps td.k{background:#F7F4EC;color:#0A4844;font-weight:700;text-align:center;vertical-align:middle}
+#ps td.x{background:repeating-linear-gradient(135deg,#F1EFEA 0 1.2mm,#fff 1.2mm 2.4mm)}
+#ps td.b{background:#E9F3F0}#ps td.b b{display:block;color:#0A4844;font-size:8.6pt}#ps td.b span{color:#5B6B68;font-size:7.2pt}
+#ps h2{font:700 10.5pt 'Noto Sans KR';color:#0A4844;margin:4mm 0 1.6mm}
+#ps .pl{columns:2;column-gap:5mm}#ps .pl div{break-inside:avoid;border-bottom:.25mm solid #E4DCC9;padding:1.2mm 0;font-size:8.4pt}
+#ps .pl b{color:#0A4844}#ps .pl p{margin:.4mm 0 0;white-space:pre-wrap;color:#1B2422}
+#ps .pf{margin-top:3mm;font-size:7.5pt;color:#7C8B88;display:flex;justify-content:space-between}
+</style></head><body><header class="hero"><img src="../assets/logo-white.svg" alt="수학도서관"><small>2026학년도 2학기 · 중등부</small><h1>면담 신청 현황</h1><p>2학기 기말 결과분석 및 겨울방학 준비</p>
 <div class="info"><div><b>기간</b>12월 14일 (월) ~ 22일 (화)</div><div><b>장소</b>수학도서관 상담실 · 대면 1시간</div></div></header>
 <main class="adm"><div id="login" class="blk" style="text-align:center"><h2>원장님 계정으로 로그인해 주세요</h2><p class="sub">신청한 학생 이름과 궁금한 점은 원장님 계정에서만 보입니다</p><button class="btn" id="li">구글 계정으로 로그인</button><p class="err" id="lerr" hidden></p></div>
-<div id="view" hidden><div class="top"><span id="who"></span><span><button class="sbtn" id="csv">엑셀(CSV) 내려받기</button> <button class="sbtn" id="lo">로그아웃</button></span></div>
+<div id="view" hidden><div class="top"><span id="who"></span><span><button class="sbtn" id="pr">A4 한 장 인쇄</button> <button class="sbtn" id="csv">엑셀(CSV) 내려받기</button> <button class="sbtn" id="lo">로그아웃</button></span></div>
 <p class="sub" id="cnt"></p><div><table id="tt"></table></div><div id="det" class="blk" hidden></div>
 <h2 style="margin-top:22px">신청 목록 (날짜순)</h2><div class="list" id="lst"></div></div></main>
 <footer>상담 및 등록문의<b>010.3358.9007 <span style="font-size:13px;color:#D4E2DF;font-weight:400">(02.2651.7750)</span></b>서울 양천구 목동동로 391 현대파크빌(상가) 2층</footer><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -91,4 +111,16 @@ function det(){const v=showKey&&rows[showKey];if(!v){$('det').hidden=true;return
 $('csv').onclick=()=>{const ks=Object.keys(rows).sort();const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
  const csv='﻿'+['날짜,요일,시간,학생,학년,궁금한 점'].concat(ks.map(k=>{const v=rows[k];return [v.date,v.day,v.time+'~'+nx(v.time),v.name,v.grade,v.note].map(q).join(',')})).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='개별면담_신청현황.csv';a.click()};
+function buildPS(){const ks=Object.keys(rows).sort(),AT=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','22:00','23:00'];
+ const n=new Date(),ts=n.getFullYear()+'. '+(n.getMonth()+1)+'. '+n.getDate()+'. '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+ let t='<tr><th>시간</th>'+D.map(([d,w])=>`<th>${d} (${w})</th>`).join('')+'</tr>';
+ for(const tm of AT){t+=`<tr><td class="k">${tm}</td>`+D.map(([d,w,tl])=>{if(!tl.includes(tm))return '<td class="x"></td>';const v=rows[key(d,tm)];return v?`<td class="b"><b>${esc(v.name)} ${esc(v.grade)}</b><span>${esc((v.note||'').slice(0,26))}</span></td>`:'<td></td>'}).join('')+'</tr>'}
+ const l=ks.map(k=>{const v=rows[k];return `<div><b>${esc(v.date)} (${esc(v.day)}) ${esc(v.time)}~${esc(nx(v.time))}</b> · ${esc(v.name)} (${esc(v.grade)})<p>${esc(v.note||'(적은 내용 없음)')}</p></div>`}).join('')||'<div>아직 신청이 없습니다.</div>';
+ let ps=$('ps');if(!ps){ps=document.createElement('div');ps.id='ps';document.body.appendChild(ps)}
+ ps.innerHTML=`<div class="ph"><div><img src="../assets/logo-green.svg" alt="수학도서관"><h1>홍재화원장 1:1 개별면담 시간표</h1><p>2학기 기말 결과분석 및 겨울방학 준비 · 12월 14일 (월) ~ 22일 (화) · 수학도서관 상담실 · 대면 1시간</p></div><div class="r"><b>신청 ${ks.length}건 / 40칸</b>출력 ${ts}</div></div><table>${t}</table><h2>신청 목록 (날짜순)</h2><div class="pl">${l}</div><div class="pf"><span>원장님 확인용 · 외부 공유 금지</span><span>수학도서관</span></div>`;
+ ps.style.zoom='';return ps}
+function fitPS(){const ps=buildPS();ps.style.cssText='display:block;position:absolute;left:-9999px;top:0;width:192mm;font:10pt/1.45 "Noto Sans KR",sans-serif';
+ const h=ps.getBoundingClientRect().height,lim=278*96/25.4;ps.style.cssText='';ps.style.zoom=h>lim?String(Math.floor(lim/h*1000)/1000):'1'}
+$('pr').onclick=()=>{fitPS();setTimeout(()=>window.print(),80)};
+addEventListener('beforeprint',()=>{if($('view')&&!$('view').hidden)fitPS()});
 </script></body></html>
