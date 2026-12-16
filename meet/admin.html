@@ -58,7 +58,7 @@ footer{background:var(--g);color:#D4E2DF;padding:18px;font-size:13px}footer b{co
 @media print{@page{size:A4 portrait;margin:9mm}
  html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body>*:not(#ps){display:none!important}
- #ps{display:block;width:192mm;transform-origin:top left;font:10pt/1.45 'Noto Sans KR',sans-serif;color:#1B2422}
+ #ps{display:block;transform-origin:top left;font:10pt/1.45 'Noto Sans KR',sans-serif;color:#1B2422}
 }
 #ps .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.6mm solid #0A4844;padding-bottom:2.5mm;margin-bottom:3mm}
 #ps .ph img{height:7mm;display:block;margin-bottom:2mm}#ps .ph h1{font:900 15pt 'Noto Serif KR',serif;color:#0A4844;margin:0}
@@ -144,8 +144,10 @@ function buildPS(){const ks=Object.keys(rows).sort(),AT=['10:00','11:00','12:00'
  let ps=$('ps');if(!ps){ps=document.createElement('div');ps.id='ps';document.body.appendChild(ps)}
  ps.innerHTML=`<div class="ph"><div><img src="../assets/logo-green.svg" alt="수학도서관"><h1>홍재화원장 1:1 개별면담 시간표</h1><p>2학기 기말 결과분석 및 겨울방학 준비 · 12월 14일 (월) ~ 22일 (화) · 수학도서관 상담실 · 대면 1시간</p></div><div class="r"><b>신청 ${ks.length}건 / 40칸</b>출력 ${ts}</div></div><table>${t}</table><h2>신청 목록 (날짜순)</h2><div class="pl">${l}</div><div class="pf"><span>원장님 확인용 · 외부 공유 금지</span><span>수학도서관</span></div>`;
  ps.style.zoom='';return ps}
-function fitPS(){const ps=buildPS();ps.style.cssText='display:block;position:absolute;left:-9999px;top:0;width:192mm;font:10pt/1.45 "Noto Sans KR",sans-serif';
- const h=ps.getBoundingClientRect().height,lim=278*96/25.4;ps.style.cssText='';ps.style.zoom=h>lim?String(Math.floor(lim/h*1000)/1000):'1'}
+function fitPS(){const ps=buildPS(),PW=192,lim=268*96/25.4;
+ const H=z=>{ps.style.cssText='display:block;position:absolute;left:-9999px;top:0;font:10pt/1.45 "Noto Sans KR",sans-serif;width:'+(PW/z)+'mm';return ps.getBoundingClientRect().height*z};
+ let z=1;if(H(1)>lim){let lo=.3,hi=1;for(let i=0;i<10;i++){const m=(lo+hi)/2;if(H(m)<=lim)lo=m;else hi=m}z=Math.floor(lo*1000)/1000}
+ ps.style.cssText='';ps.style.width=(PW/z)+'mm';ps.style.zoom=String(z)}
 $('pr').onclick=()=>{fitPS();setTimeout(()=>window.print(),80)};
 addEventListener('beforeprint',()=>{if($('view')&&!$('view').hidden)fitPS()});
 </script></body></html>
