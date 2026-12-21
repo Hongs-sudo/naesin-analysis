@@ -93,6 +93,15 @@ footer{background:var(--g);color:#D4E2DF;padding:18px;font-size:13px}footer b{co
 @media (max-width:600px){.adm #tt td{height:86px;max-height:86px;padding:4px 3px}.adm #tt td.b span{display:none}.adm #tt td.b b{white-space:normal;font-size:11px;line-height:1.3;word-break:break-all;text-overflow:clip}
  .dn{left:3px;right:3px;font-size:10.5px;border-radius:6px}.dn .lf{display:none}.dn .ls{display:inline}.top{flex-wrap:wrap}}
 #ps td.b.done{background:#E6E4DE}#ps td.b em{float:right;font-style:normal;font-size:7pt;color:#fff;background:#0A4844;border-radius:1mm;padding:0 1mm}#ps .pl em{font-style:normal;font-size:7.5pt;color:#fff;background:#0A4844;border-radius:1mm;padding:0 1mm;margin-left:1mm}
+/* 12/21: 면담 취소 (붉은 칸) · 상태 고르기 */
+.adm #tt td.b.cancel{background:#F6C9C4}.adm #tt td.b.cancel b{color:#9B1C1C;text-decoration:line-through}
+.dn.off{background:#B3261E;border-color:#B3261E;color:#fff}
+.list div.cancel{background:#FBE3E0;border-color:#E3A29B}.list div.cancel .tg{background:#B3261E;color:#fff;border-color:#B3261E}
+#mn{position:absolute;z-index:50;background:#fff;border:1px solid var(--ln);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:6px;width:150px}
+#mn button{display:block;width:100%;min-height:42px;border:0;border-radius:8px;background:none;font:700 14px 'Noto Sans KR';text-align:left;padding:0 12px;cursor:pointer;color:var(--tx)}
+#mn button[data-s=done]{color:var(--g)}#mn button[data-s=cancel]{color:#B3261E}#mn button.now{background:#F1F0EC}#mn button.now::after{content:'✓';float:right}
+#det .btn.cx{background:#B3261E;color:#fff;border-color:#B3261E}
+#ps td.b.cancel{background:#F6C9C4}#ps td.b.cancel em,#ps .pl em.cx{background:#B3261E}
 </style></head><body><header class="hero"><img src="../assets/logo-white.svg" alt="수학도서관"><small>2026학년도 2학기 · 중등부</small><h1>면담 신청 현황</h1><p>2학기 기말 결과분석 및 겨울방학 준비</p>
 <div class="info"><div><b>기간</b>12월 14일 (월) ~ 22일 (화)</div><div><b>장소</b>수학도서관 상담실 · 대면 1시간</div></div></header>
 <main class="adm"><div id="login" class="blk" style="text-align:center"><h2>원장님 계정으로 로그인해 주세요</h2><p class="sub">신청한 학생 이름과 궁금한 점은 원장님 계정에서만 보입니다</p><button class="btn" id="li">구글 계정으로 로그인</button><p class="err" id="lerr" hidden></p></div>
@@ -117,19 +126,25 @@ firebase.auth().onAuthStateChanged(u=>{const me=String(u&&u.email||'').toLowerCa
  if(me!==OWNER){$('login').hidden=false;$('view').hidden=true;if(u){$('lerr').hidden=false;$('lerr').textContent=me+' 계정은 볼 수 없습니다. 원장님 계정으로 로그인해 주세요.'}return}
  $('login').hidden=true;$('view').hidden=false;$('who').textContent=me;
  unsub=db.collection(REQ).onSnapshot(s=>{const m={};s.forEach(x=>m[x.id]=x.data());rows=m;draw()},e=>{$('cnt').textContent='불러오지 못했습니다 ('+e.code+') — Firebase 보안 규칙을 확인해 주세요.'});
- unsub2=db.collection(DONE).onSnapshot(s=>{const m={};s.forEach(x=>m[x.id]=true);done=m;draw()},e=>{doneErr=e.code||'error';draw()})});
+ unsub2=db.collection(DONE).onSnapshot(s=>{const m={};s.forEach(x=>m[x.id]=(x.data()||{}).st==='cancel'?'cancel':'done');done=m;draw()},e=>{doneErr=e.code||'error';draw()})});
 function draw(){const AT=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','22:00','23:00'];
  let h='<tr><th>시간</th>'+D.map(([d,w])=>`<th>${d}<br>${w}</th>`).join('')+'</tr>';
- for(const t of AT){h+=`<tr><td class="k">${t}</td>`+D.map(([d,w,ts])=>{if(!ts.includes(t))return '<td class="x"></td>';const v=rows[key(d,t)];const k=key(d,t),f=!!done[k];return v?`<td class="b${f?' done':''}" data-k="${k}"><b>${esc(v.name)} ${esc(v.grade)}</b><span>${esc(v.note||'')}</span><button class="dn${f?' on':''}" data-d="${k}"><i class="lf">${f?'면담 완료':'완료 표시'}</i><i class="ls">완료</i></button></td>`:'<td></td>'}).join('')+'</tr>'}
- $('tt').innerHTML=h;const ks=Object.keys(rows).sort();const nd=ks.filter(k=>done[k]).length;$('cnt').textContent='신청 '+ks.length+'건 / 전체 40칸 · 면담 완료 '+nd+'건'+(doneErr?' · 완료 표시를 불러오지 못했습니다 ('+doneErr+') — 보안 규칙에 완료 항목을 추가해 주세요.':'');
+ for(const t of AT){h+=`<tr><td class="k">${t}</td>`+D.map(([d,w,ts])=>{if(!ts.includes(t))return '<td class="x"></td>';const v=rows[key(d,t)];const k=key(d,t),f=done[k];return v?`<td class="b${f?' '+f:''}" data-k="${k}"><b>${esc(v.name)} ${esc(v.grade)}</b><span>${esc(v.note||'')}</span><button class="dn${f==='cancel'?' off':f?' on':''}" data-d="${k}"><i class="lf">${f==='cancel'?'면담 취소':f?'면담 완료':'완료 표시'}</i><i class="ls">${f==='cancel'?'취소':'완료'}</i></button></td>`:'<td></td>'}).join('')+'</tr>'}
+ $('tt').innerHTML=h;const ks=Object.keys(rows).sort();const nd=ks.filter(k=>done[k]==='done').length,nc=ks.filter(k=>done[k]==='cancel').length;$('cnt').textContent='신청 '+ks.length+'건 / 전체 40칸 · 면담 완료 '+nd+'건'+(nc?' · 취소 '+nc+'건':'')+(doneErr?' · 완료 표시를 불러오지 못했습니다 ('+doneErr+') — 보안 규칙에 완료 항목을 추가해 주세요.':'');
  document.querySelectorAll('#tt td.b').forEach(td=>td.onclick=()=>{showKey=td.dataset.k;det()});
- document.querySelectorAll('.dn').forEach(bt=>bt.onclick=e=>{e.stopPropagation();togg(bt.dataset.d)});det();
- $('lst').innerHTML=ks.map(k=>{const v=rows[k],f=!!done[k];return `<div class="${f?'done':''}" data-k="${k}"><span class="tg">${f?'완료':'예정'}</span><b>${esc(v.date)} (${esc(v.day)}) ${esc(v.time)}</b><span>${esc(v.name)} (${esc(v.grade)})</span><p>${esc(v.note||'(적은 내용 없음)')}</p></div>`}).join('')||'<div>아직 신청이 없습니다.</div>';
+ document.querySelectorAll('.dn').forEach(bt=>bt.onclick=e=>{e.stopPropagation();menu(bt)});det();
+ $('lst').innerHTML=ks.map(k=>{const v=rows[k],f=done[k];return `<div class="${f||''}" data-k="${k}"><span class="tg">${f==='cancel'?'취소':f?'완료':'예정'}</span><b>${esc(v.date)} (${esc(v.day)}) ${esc(v.time)}</b><span>${esc(v.name)} (${esc(v.grade)})</span><p>${esc(v.note||'(적은 내용 없음)')}</p></div>`}).join('')||'<div>아직 신청이 없습니다.</div>';
  document.querySelectorAll('#lst div[data-k]').forEach(el=>el.onclick=()=>{showKey=el.dataset.k;det();$('det').scrollIntoView({behavior:'smooth',block:'center'})})}
-async function togg(k){try{if(done[k])await db.collection(DONE).doc(k).delete();else await db.collection(DONE).doc(k).set({at:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){doneErr=e.code||'error';draw()}}
+async function setSt(k,st){try{const r=db.collection(DONE).doc(k);if(!st)await r.delete();else await r.set({st,at:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){doneErr=e.code||'error';draw()}}
+function closeMn(){const m=$('mn');if(m)m.remove()}
+function menu(bt){const k=bt.dataset.d,f=done[k]||'',was=$('mn')&&$('mn').dataset.k===k;closeMn();if(was)return;
+ const m=document.createElement('div');m.id='mn';m.dataset.k=k;m.innerHTML=[['done','면담 완료'],['cancel','면담 취소'],['','예정 (표시 없음)']].map(([s,l])=>`<button data-s="${s}" class="${s===f?'now':''}">${l}</button>`).join('');document.body.appendChild(m);
+ const r=bt.getBoundingClientRect(),W=document.documentElement.clientWidth;m.style.left=(Math.max(8,Math.min(r.left,W-158))+scrollX)+'px';m.style.top=((r.bottom+m.offsetHeight+6>innerHeight?r.top-m.offsetHeight-4:r.bottom+4)+scrollY)+'px';
+ m.querySelectorAll('button').forEach(x=>x.onclick=()=>{closeMn();if(x.dataset.s!==f)setSt(k,x.dataset.s)})}
+document.addEventListener('click',e=>{if(!e.target.closest('#mn,.dn'))closeMn()});
 function det(){const v=showKey&&rows[showKey];if(!v){$('det').hidden=true;return}$('det').hidden=false;
- $('det').innerHTML=`<b>${esc(v.name)} (${esc(v.grade)})</b> · ${esc(v.date)} (${esc(v.day)}) ${esc(v.time)} ~ ${esc(nx(v.time))}<p style="white-space:pre-wrap;margin:8px 0">${esc(v.note||'(적은 내용 없음)')}</p><button class="btn" id="dtg">${done[showKey]?'면담 완료 취소':'면담 완료로 표시'}</button><button class="btn gh" id="del">이 신청 지우기 (시간이 다시 열립니다)</button><p class="sub" id="dmsg"></p>`;
- $('dtg').onclick=()=>togg(showKey);
+ $('det').innerHTML=`<b>${esc(v.name)} (${esc(v.grade)})</b> · ${esc(v.date)} (${esc(v.day)}) ${esc(v.time)} ~ ${esc(nx(v.time))}<p style="white-space:pre-wrap;margin:8px 0">${esc(v.note||'(적은 내용 없음)')}</p><button class="btn" id="dtg">${done[showKey]==='done'?'완료 표시 지우기':'면담 완료로 표시'}</button><button class="btn cx" id="dcx">${done[showKey]==='cancel'?'취소 표시 지우기':'면담 취소로 표시'}</button><button class="btn gh" id="del">이 신청 지우기 (시간이 다시 열립니다)</button><p class="sub" id="dmsg"></p>`;
+ $('dtg').onclick=()=>setSt(showKey,done[showKey]==='done'?'':'done');$('dcx').onclick=()=>setSt(showKey,done[showKey]==='cancel'?'':'cancel');
  $('del').onclick=async()=>{if($('del').dataset.c!=='1'){$('del').dataset.c='1';$('del').textContent='한 번 더 누르면 지웁니다';return}
   const k=showKey,b=db.batch();b.delete(db.collection(REQ).doc(k));b.delete(db.collection(SLOTS).doc(k));if(v.sid)b.delete(db.collection(STU).doc(v.sid));if(done[k])b.delete(db.collection(DONE).doc(k));
   try{await b.commit();showKey=null}catch(e){$('dmsg').textContent='지우지 못했습니다 ('+e.code+')'}}}
@@ -139,8 +154,8 @@ $('csv').onclick=()=>{const ks=Object.keys(rows).sort();const q=x=>'"'+String(x=
 function buildPS(){const ks=Object.keys(rows).sort(),AT=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','22:00','23:00'];
  const n=new Date(),ts=n.getFullYear()+'. '+(n.getMonth()+1)+'. '+n.getDate()+'. '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
  let t='<tr><th>시간</th>'+D.map(([d,w])=>`<th>${d} (${w})</th>`).join('')+'</tr>';
- for(const tm of AT){t+=`<tr><td class="k">${tm}</td>`+D.map(([d,w,tl])=>{if(!tl.includes(tm))return '<td class="x"></td>';const v=rows[key(d,tm)];return v?`<td class="b${done[key(d,tm)]?' done':''}">${done[key(d,tm)]?'<em>완료</em>':''}<b>${esc(v.name)} ${esc(v.grade)}</b><span>${esc((v.note||'').slice(0,26))}</span></td>`:'<td></td>'}).join('')+'</tr>'}
- const l=ks.map(k=>{const v=rows[k];return `<div><b>${esc(v.date)} (${esc(v.day)}) ${esc(v.time)}~${esc(nx(v.time))}</b> · ${esc(v.name)} (${esc(v.grade)})${done[k]?'<em>완료</em>':''}<p>${esc(v.note||'(적은 내용 없음)')}</p></div>`}).join('')||'<div>아직 신청이 없습니다.</div>';
+ for(const tm of AT){t+=`<tr><td class="k">${tm}</td>`+D.map(([d,w,tl])=>{if(!tl.includes(tm))return '<td class="x"></td>';const v=rows[key(d,tm)];return v?`<td class="b${done[key(d,tm)]?' '+done[key(d,tm)]:''}">${done[key(d,tm)]?'<em>'+(done[key(d,tm)]==='cancel'?'취소':'완료')+'</em>':''}<b>${esc(v.name)} ${esc(v.grade)}</b><span>${esc((v.note||'').slice(0,26))}</span></td>`:'<td></td>'}).join('')+'</tr>'}
+ const l=ks.map(k=>{const v=rows[k];return `<div><b>${esc(v.date)} (${esc(v.day)}) ${esc(v.time)}~${esc(nx(v.time))}</b> · ${esc(v.name)} (${esc(v.grade)})${done[k]==='cancel'?'<em class="cx">취소</em>':done[k]?'<em>완료</em>':''}<p>${esc(v.note||'(적은 내용 없음)')}</p></div>`}).join('')||'<div>아직 신청이 없습니다.</div>';
  let ps=$('ps');if(!ps){ps=document.createElement('div');ps.id='ps';document.body.appendChild(ps)}
  ps.innerHTML=`<div class="ph"><div><img src="../assets/logo-green.svg" alt="수학도서관"><h1>홍재화원장 1:1 개별면담 시간표</h1><p>2학기 기말 결과분석 및 겨울방학 준비 · 12월 14일 (월) ~ 22일 (화) · 수학도서관 상담실 · 대면 1시간</p></div><div class="r"><b>신청 ${ks.length}건 / 40칸</b>출력 ${ts}</div></div><table>${t}</table><h2>신청 목록 (날짜순)</h2><div class="pl">${l}</div><div class="pf"><span>원장님 확인용 · 외부 공유 금지</span><span>수학도서관</span></div>`;
  ps.style.zoom='';return ps}
