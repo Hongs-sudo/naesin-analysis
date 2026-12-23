@@ -95,11 +95,10 @@ footer{background:var(--g);color:#D4E2DF;padding:18px;font-size:13px}footer b{co
 #ps .em0{border:.25mm dashed #C9C2AE;border-radius:1mm;color:#888;font-size:8.5pt;text-align:center;padding:2mm;margin-top:1.5mm}
 #ps .ls th{background:#0A4844;color:#fff;font-size:8.3pt;font-weight:700;padding:1.3mm 1.5mm;text-align:left}
 #ps .ls td{border-bottom:.25mm solid #D9CFB8;padding:1.1mm 1.5mm;font-size:8.3pt;line-height:1.38;vertical-align:top}
-#ps .ls tr:nth-child(even) td{background:#FBFAF6}
 #ps .ls .n{width:7mm;text-align:center;color:#7A5C14;font-weight:700}
-#ps .ls .d{width:38mm;white-space:nowrap}#ps .ls .d b{color:#0A4844}
-#ps .ls .s{width:23mm;white-space:nowrap}#ps .ls .s b{font-size:9pt}#ps .ls .s span{color:#555;font-size:7.8pt;margin-left:.8mm}
-#ps .ls .z{width:13mm;text-align:center}
+#ps .ls .d{width:36mm;white-space:nowrap}#ps .ls .d b{color:#0A4844}#ps .ls .d .s{display:block}#ps .ls .d .s b{font-size:9pt;color:#111}#ps .ls .d .s i{font-style:normal;color:#555;font-size:7.8pt;margin-left:.8mm}
+#ps .l2{display:flex;gap:5mm;align-items:flex-start;margin-top:3mm}#ps .l2 table{flex:1 1 0;width:0;min-width:0}#ps .ls tr.alt td{background:#FBFAF6}#ps tr.cancel .d .s b{color:#888}
+#ps .ls .z{width:12mm;text-align:center;padding-left:0;padding-right:0}
 #ps .ls .q{white-space:pre-wrap;word-break:keep-all}#ps .ls .q u{text-decoration:none;color:#0A4844;font-weight:700}#ps .ls .q .no{color:#999}
 #ps .tg{display:inline-block;font-size:7.3pt;padding:.2mm 1.6mm;border-radius:.8mm;background:#0A4844;color:#fff}
 #ps .tg.cancel{background:#B3261E}#ps .tg.wait{background:#fff;color:#7A5C14;border:.25mm solid #DEBC62}
@@ -202,7 +201,7 @@ function buildPS(){const ks=Object.keys(rows).sort(),AT=['10:00','11:00','12:00'
   for(const L of x.split('\n')){if(!L.trim())continue;const m=L.match(TP),raw=m?L.slice(m[0].length):'',sep=/^\s*,/.test(raw)?', ':' : ',rest=raw.replace(/^\s*[:,]?\s*/,'');
    if(m&&!rest&&!m[1]){grp.push(m[2]);continue}fl();out.push(m?esc(m[1]||'')+'<u>'+esc(m[2])+'</u>'+sep+esc(rest):esc(L))}
   fl();return out.join('\n')};
- const li=ks.map((k,i)=>{const v=rows[k],f=done[k];return `<tr class="${f==='cancel'?'cancel':''}"><td class="n">${i+1}</td><td class="d"><b>${esc(v.date)} (${esc(v.day)})</b> ${esc(v.time)}~${esc(nx(v.time))}</td><td class="s"><b>${esc(v.name)}</b><span>${esc(v.grade)}</span></td><td class="q">${qf(v.note)}</td><td class="z"><span class="tg ${stC(f)}">${stL(f)}</span></td></tr>`}).join('')||'<tr><td colspan="5">아직 신청이 없습니다.</td></tr>';
+ const li=ks.map((k,i)=>{const v=rows[k],f=done[k];return `<tr class="${i%2?'alt ':''}${f==='cancel'?'cancel':''}"><td class="n">${i+1}</td><td class="d"><b>${esc(v.date)} (${esc(v.day)})</b> ${esc(v.time)}~${esc(nx(v.time))}<span class="s"><b>${esc(v.name)}</b><i>${esc(v.grade)}</i></span></td><td class="q">${qf(v.note)}</td><td class="z"><span class="tg ${stC(f)}">${stL(f)}</span></td></tr>`}).join('')||'<tr><td colspan="4">아직 신청이 없습니다.</td></tr>';
  const hd=`<div class="ph"><img src="../assets/logo-green.svg" alt="수학도서관"><div class="r">원장님 확인용 · 외부 공유 금지<br>출력 ${ts}</div></div>`;
  const ft=p=>`<div class="pf"><span>수학도서관 · 1:1 명품 맞춤 수학학원</span><span>${p}</span></div>`;
  let ps=$('ps');if(!ps){ps=document.createElement('div');ps.id='ps';document.body.appendChild(ps)}
@@ -211,15 +210,21 @@ function buildPS(){const ks=Object.keys(rows).sort(),AT=['10:00','11:00','12:00'
 <div class="two"><section>${tbl(GR[0])}</section><section>${tbl(GR[1])}</section></div>
 <div class="lg"><span><i></i>면담 완료</span><span><i class="w"></i>예정</span><span><i class="c"></i>면담 취소</span><span>빗금 칸은 면담 시간이 아닌 칸</span></div>${ft('1 / 2 · 면담 일정')}</div>
 <div class="pg">${hd}<div class="tl"><h1>학부모님 면담 신청 내용</h1><p>신청 ${ks.length}건 · 날짜순 · 학부모님이 적은 질문 그대로</p></div>
-<table class="ls" style="margin-top:3mm"><tr><th class="n">#</th><th class="d">날짜 · 시간</th><th class="s">학생</th><th>질문 주제 · 내용</th><th class="z">상태</th></tr>${li}</table>${ft('2 / 2 · 신청 내용')}</div>`;
+<div class="l2"><table class="ls"><tbody><tr><th class="n">#</th><th class="d">일시 · 학생</th><th>질문 주제 · 내용</th><th class="z">상태</th></tr>${li}</tbody></table><table class="ls"><tbody><tr><th class="n">#</th><th class="d">일시 · 학생</th><th>질문 주제 · 내용</th><th class="z">상태</th></tr></tbody></table></div>${ft('2 / 2 · 신청 내용')}</div>`;
  return ps}
+/* 신청 내용 2단: 줄 높이를 재서 왼쪽 · 오른쪽 길이가 비슷하게 나눔 (순서는 왼쪽 위 → 아래 → 오른쪽) */
+function split(n){const tb=n.querySelectorAll('.l2 tbody');if(tb.length<2)return;
+ const rs=[...tb[0].rows].slice(1).concat([...tb[1].rows].slice(1));if(rs.length<2){tb[1].parentNode.style.visibility='hidden';return}
+ const hs=rs.map(x=>x.offsetHeight),sum=hs.reduce((a,x)=>a+x,0);let k=1,best=1e9,l=0;
+ hs.forEach((h,i)=>{l+=h;const m=Math.max(l,sum-l);if(i<hs.length-1&&m<best){best=m;k=i+1}});
+ rs.forEach((x,i)=>tb[i<k?0:1].append(x))}
 /* 쪽마다 가로는 281mm 로 고정, 세로 192mm 를 넘으면 글자 크기를 줄여 한 장에 맞춤 */
 function fitPS(){const ps=buildPS(),PW=281,PH=192,lim=PH*96/25.4;
  ps.querySelectorAll('.pg').forEach(pg=>{const n=document.createElement('div');n.className='in';n.append(...pg.childNodes);pg.append(n)});
  ps.style.cssText='display:block;position:absolute;left:-9999px;top:0';
- ps.querySelectorAll('.in').forEach(n=>{const H=z=>{n.style.width=(PW/z)+'mm';return n.offsetHeight*z};
+ ps.querySelectorAll('.in').forEach(n=>{const H=z=>{n.style.width=(PW/z)+'mm';split(n);return n.offsetHeight*z};
   let z=1;if(H(1)>lim){let lo=.2,hi=1;for(let i=0;i<12;i++){const m=(lo+hi)/2;if(H(m)<=lim)lo=m;else hi=m}z=Math.floor(lo*990)/1000}
-  n.style.width=(PW/z)+'mm';n.style.transform='scale('+z+')'});
+  H(z);n.style.transform='scale('+z+')'});
  ps.style.cssText=''}
 $('pr').onclick=()=>{fitPS();setTimeout(()=>window.print(),80)};
 addEventListener('beforeprint',()=>{if($('view')&&!$('view').hidden)fitPS()});
