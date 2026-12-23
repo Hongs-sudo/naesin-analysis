@@ -62,7 +62,8 @@ footer{background:var(--g);color:#D4E2DF;padding:18px;font-size:13px}footer b{co
  #ps{display:block}
 }
 #ps{font:9pt/1.45 'Noto Sans KR','Noto Sans CJK KR',sans-serif;color:#111}
-#ps .pg{width:281mm;break-after:page;page-break-after:always;position:relative}
+#ps .pg{width:281mm;height:192mm;overflow:hidden;contain:size;break-inside:avoid;break-after:page;page-break-after:always;position:relative}
+#ps .in{position:absolute;left:0;top:0;transform-origin:0 0}
 #ps .pg:last-child{break-after:auto;page-break-after:auto}
 #ps .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.8mm solid #0A4844;padding-bottom:2.2mm}
 #ps .ph img{height:9mm;display:block}
@@ -212,12 +213,13 @@ function buildPS(){const ks=Object.keys(rows).sort(),AT=['10:00','11:00','12:00'
 <div class="pg">${hd}<div class="tl"><h1>학부모님 면담 신청 내용</h1><p>신청 ${ks.length}건 · 날짜순 · 학부모님이 적은 질문 그대로</p></div>
 <table class="ls" style="margin-top:3mm"><tr><th class="n">#</th><th class="d">날짜 · 시간</th><th class="s">학생</th><th>질문 주제 · 내용</th><th class="z">상태</th></tr>${li}</table>${ft('2 / 2 · 신청 내용')}</div>`;
  return ps}
-/* 쪽마다 A4 가로(281 × 194mm) 한 장에 맞게 줄임 */
-function fitPS(){const ps=buildPS(),PW=281,lim=192*96/25.4;
+/* 쪽마다 가로는 281mm 로 고정, 세로 192mm 를 넘으면 글자 크기를 줄여 한 장에 맞춤 */
+function fitPS(){const ps=buildPS(),PW=281,PH=192,lim=PH*96/25.4;
+ ps.querySelectorAll('.pg').forEach(pg=>{const n=document.createElement('div');n.className='in';n.append(...pg.childNodes);pg.append(n)});
  ps.style.cssText='display:block;position:absolute;left:-9999px;top:0';
- ps.querySelectorAll('.pg').forEach(pg=>{const H=z=>{pg.style.width=(PW/z)+'mm';return pg.getBoundingClientRect().height*z};
-  let z=1;if(H(1)>lim){let lo=.3,hi=1;for(let i=0;i<10;i++){const m=(lo+hi)/2;if(H(m)<=lim)lo=m;else hi=m}z=Math.floor(lo*1000)/1000}
-  pg.style.width=(PW/z)+'mm';pg.style.zoom=String(z)});
+ ps.querySelectorAll('.in').forEach(n=>{const H=z=>{n.style.width=(PW/z)+'mm';return n.offsetHeight*z};
+  let z=1;if(H(1)>lim){let lo=.2,hi=1;for(let i=0;i<12;i++){const m=(lo+hi)/2;if(H(m)<=lim)lo=m;else hi=m}z=Math.floor(lo*990)/1000}
+  n.style.width=(PW/z)+'mm';n.style.transform='scale('+z+')'});
  ps.style.cssText=''}
 $('pr').onclick=()=>{fitPS();setTimeout(()=>window.print(),80)};
 addEventListener('beforeprint',()=>{if($('view')&&!$('view').hidden)fitPS()});
